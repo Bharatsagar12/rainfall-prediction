@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Upload Dataset</title>
+</head>
+
+<body>
+
+    <h1>Upload Rainfall Dataset</h1>
+
+    <form method="POST"
+          enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <input type="file"
+               name="file">
+
+        <button type="submit">
+            Upload & Train
+        </button>
+
+    </form>
+
+    <h2>{{ message }}</h2>
+
+</body>
+
+</html>

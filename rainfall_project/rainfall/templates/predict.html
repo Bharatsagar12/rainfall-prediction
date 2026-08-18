@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Predict Rainfall</title>
+</head>
+
+<body>
+
+    <h1>Rainfall Prediction</h1>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <input type="number"
+               name="year"
+               placeholder="Enter Year">
+
+        <br><br>
+
+        <input type="number"
+               name="month"
+               placeholder="Enter Month">
+
+        <br><br>
+
+        <button type="submit">
+            Predict
+        </button>
+
+    </form>
+
+    {% if result %}
+
+    <h2>
+        SVR Prediction:
+        {{ result.svr }}
+    </h2>
+
+    <h2>
+        MLP Prediction:
+        {{ result.mlp }}
+    </h2>
+
+    {% endif %}
+
+</body>
+
+</html>
